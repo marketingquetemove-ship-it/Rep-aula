@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC Bruna Renata</title>
+
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.15);
+            width: 90%;
+            max-width: 380px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #357abd;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .info-imc {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .classificacao {
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .normal {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alerta {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .perigo {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Calculadora de IMC</h1>
+
+    <div class="input-group">
+        <label for="weight">Peso (kg)</label>
+        <input type="number" id="weight" placeholder="Ex: 75.5" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label for="height">Altura (m)</label>
+        <input type="number" id="height" placeholder="Ex: 1.75" step="0.01">
+    </div>
+
+    <button onclick="calculateIMC()">Calcular IMC</button>
+
+    <div id="result">
+        <div id="bmi-value" class="info-imc"></div>
+        <div id="bmi-text" class="classificacao"></div>
+    </div>
+
+</div>
+
+<script>
+
+function calculateIMC(){
+
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value);
+
+    if(isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0){
+        alert("Informe peso e altura válidos.");
+        return;
+    }
+
+    const bmi = (weight / (height * height)).toFixed(1);
+
+    let classification = "";
+    let css = "";
+
+    if(bmi < 18.5){
+        classification = "Abaixo do peso";
+        css = "alerta";
+    }
+    else if(bmi < 25){
+        classification = "Peso normal";
+        css = "normal";
+    }
+    else if(bmi < 30){
+        classification = "Sobrepeso";
+        css = "alerta";
+    }
+    else if(bmi < 35){
+        classification = "Obesidade Grau I";
+        css = "perigo";
+    }
+    else if(bmi < 40){
+        classification = "Obesidade Grau II";
+        css = "perigo";
+    }
+    else{
+        classification = "Obesidade Grau III (Mórbida)";
+        css = "perigo";
+    }
+
+    const result = document.getElementById("result");
+
+    document.getElementById("bmi-value").innerHTML = `Seu IMC é <strong>${bmi}</strong>`;
+    document.getElementById("bmi-text").textContent = classification;
+
+    result.className = css;
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
